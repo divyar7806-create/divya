@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Track Location</title>
+</head>
+<body>
+  <h2>Live Location Tracking</h2>
+  <p id="status">Waiting for location...</p>
+  <p id="location"></p>
+
+  <script>
+    function trackLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.watchPosition(
+          function(position) {
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+            document.getElementById("status").innerText = "Tracking location...";
+            document.getElementById("location").innerText = 
+              "Latitude: " + lat + ", Longitude: " + lon;
+          },
+          function(error) {
+            document.getElementById("status").innerText = "Error: " + error.message;
+          },
+          { enableHighAccuracy: true, maximumAge: 0 }
+        );
+      } else {
+        document.getElementById("status").innerText = "Geolocation not supported.";
+      }
+    }
+
+    trackLocation();
+  </script>
+</body>
+</html>
